@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stable Autofill</title><link rel="stylesheet" href="panel.css">
+<script defer src="dock.js"></script>
+<script defer src="common.js"></script><script defer src="rules.js"></script><script defer src="education.js"></script><script defer src="portal.js"></script><script defer src="facts.js"></script><script defer src="studio.js"></script><script defer src="suggest.js"></script><script defer src="writing.js"></script><script defer src="pay.js"></script><script defer src="journey.js"></script><script defer src="progress.js"></script><script defer src="panel.js"></script></head>
+<body>
+<header><img src="icons/48.png" width="28" height="28" alt=""><strong>Stable Autofill</strong><span id="mode">LOCAL</span>
+<button hidden id="minimize" title="Minimize to a tab on the form" aria-label="Minimize Stable Autofill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15h16"/></svg></button>
+<button hidden id="swapSide" title="Move to the other side" aria-label="Move to the other side">⇄</button>
+<button id="settings" title="Profile and settings" aria-label="Profile and settings"><svg viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button><button hidden id="dismissFloat" title="Close drawer and discard unsaved drafts" aria-label="Close drawer">×</button></header>
+<main>
+<div id="blank"><h1>Ready when you are</h1><p>Open the job application and press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> or click the toolbar icon.</p><button class="primary" id="try">Try a sample form</button></div>
+<div id="content" hidden>
+<div id="hero"><div class="row"><b id="company"></b><button id="contextInfo" hidden>View context</button><button id="saveJob">Save job ＋</button></div><h1 id="title"></h1>
+<div class="row meta"><span id="summary"></span><span id="time"></span></div><div id="track"><i></i></div></div>
+<nav><button data-view="fill" class="active">Application</button><button data-view="write"><span id="writeLabel">Answers</span> <span id="questions"></span></button><button data-view="match">Job fit</button></nav>
+<div id="assistantBar" hidden>
+<select id="assistantModel" aria-label="Autofill assistant and model" title="Choose the assistant for this and future forms">
+<option value="local">AI off · Saved facts</option>
+<optgroup label="Codex · ChatGPT" id="codexModels"><option value="codex">Codex default</option></optgroup>
+<option value="nano" disabled>Chrome AI · unavailable</option>
+</select>
+<label title="Use this model automatically on supported questions during autofill"><input type="checkbox" id="autoAnswer">Auto</label>
+</div>
+<div id="notice" role="status" hidden></div><div id="rules" class="alert" hidden></div>
+<section id="fill">
+<section id="journey" hidden>
+<div class="row"><strong id="wdStep"></strong><button id="wdControl">Pause</button></div>
+<small id="wdRole"></small>
+<p id="wdStatus" role="status"></p>
+<div id="wdChecks" class="alert" hidden></div>
+</section>
+<div class="doc"><div class="row"><label for="resume">Résumé</label><button id="preview">Preview ↗</button></div><select id="resume"></select><small id="filename"></small></div>
+<div class="actions"><button class="primary" id="go">Fill this page</button><button id="scan" title="Rescan page">Rescan</button><button id="undo" title="Undo unchanged text and select fields">Undo</button></div>
+<button class="wide" id="walk" hidden>Fill through review</button>
+<button class="wide" id="reviewSend" hidden>Check for submission</button>
+<div id="sendCheck" class="alert" hidden><p id="sendRole"></p><label><input type="checkbox" id="verifiedSend"> I checked all answers, documents, eligibility and duplicate history for this job.</label><button id="sendOnce" disabled>Submit this application once</button></div>
+<p id="walkStatus" role="status" hidden></p>
+<button class="wide" id="audit" hidden>Check answers against profile</button>
+<button class="wide ai" id="fillAI" hidden>Fill all with AI</button>
+<button class="wide" id="identity" hidden>Fill saved self-identification answers</button>
+<button class="wide" id="showFacts" hidden></button>
+<details id="positions" hidden><summary>Selected roles</summary><div></div></details><div id="embeds"></div>
+<div class="row sub"><h2 id="left">Review</h2><button id="next">Next field ↓</button></div>
+<section id="verifyEmail" hidden aria-label="Email verification">
+<strong>Verify your email</strong>
+<p id="codeHelp" role="status"></p>
+<button class="wide primary" id="focusCode">Focus code field</button>
+<button id="openMail" class="wide" hidden>Find verification email in Gmail &#8599;</button>
+</section><div id="payGuide"></div><div id="review"></div>
+<details id="extra"><summary>More options</summary>
+<label class="follow"><input id="follow" type="checkbox">Fill new fields after I click Next on this page</label></details>
+<details><summary>Copy a profile detail</summary><div id="copy"></div></details>
+</section>
+<section id="write" hidden>
+<div id="references" hidden></div>
+<div id="writerTools">
+<h2>Questions on this form</h2>
+<p id="answerStatus"></p>
+<button class="primary wide" id="answerRun">Fill remaining answers</button>
+<div id="answerList"></div>
+<details id="advancedWriter"><summary>Writing options</summary>
+<div class="row"><strong>Writing assistant</strong><button id="provider">Settings ↗</button></div>
+<select id="method" aria-label="Writer for this application">
+<option value="codex">ChatGPT via Codex</option><option value="agy">Gemini Pro · copy and paste</option><option value="local">Local examples</option><option value="manual">Other chatbot · copy and paste</option><option value="nano">Chrome on-device AI</option></select>
+<p id="providerNote"></p>
+<details><summary>Writing instructions</summary><textarea id="style" rows="3" maxlength="600" placeholder="Example · Keep each answer under 80 words."></textarea></details>
+<div class="actions"><button id="draft" class="primary">Draft all</button><button id="batch" hidden>Copy batch</button></div>
+<details id="import"><summary>Paste a reply from ChatGPT or Gemini</summary>
+<textarea id="json" rows="4" placeholder="Paste the complete JSON reply here"></textarea><button id="read">Read answers</button></details>
+</details><div id="answers"></div>
+<button id="insertAll" class="primary wide">Insert reviewed answers</button>
+<details><summary>More writing tools</summary>
+<select id="customMode" aria-label="Writing task"><option value="answer">Application question</option><option value="letter">Cover letter</option><option value="outreach">Private outreach</option></select>
+<textarea id="custom" placeholder="Type a question or request" rows="3"></textarea><button id="add">Add to drafts</button></details>
+</div></section>
+<section id="match" hidden>
+<h2>Job details</h2><p><span id="postingInfo"></span></p>
+<label>Employer<input id="employer" maxlength="100"></label><label>Role<input id="role" maxlength="150"></label><label>Role or event details<textarea placeholder="Paste public responsibilities, event themes or profile requirements. Leave personal answers in the form." id="description" rows="5" maxlength="10000"></textarea></label>
+<button id="analyze">Update match</button> <button id="useContext" class="primary">Update and fill blanks</button><div id="scores"></div>
+<h2>Documents</h2><div class="actions"><button id="editResume">Tailor résumé ↗</button><button id="editLetter">Cover letter ↗</button></div>
+<p>Compare terms and edit a copy. Scores rank your files for this posting. They do not predict interviews.</p>
+<h2>Find people at this company</h2>
+<label>Team or role<input id="people" placeholder="Engineering" maxlength="80"></label>
+<button id="findPeople">Search LinkedIn ↗</button>
+<p>Verify the current employer, role and contact history before reaching out. No message is sent.</p>
+</section>
+</div>
+<div id="error" role="alert" class="alert" hidden></div>
+</main>
+<aside id="beforeSubmit" hidden></aside><footer><button id="queue">Application log ↗</button><span id="remain">Review and submit yourself</span></footer>
+</body></html>

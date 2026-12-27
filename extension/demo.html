@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Software Engineer at Juniper Labs</title>
+<link rel="stylesheet" href="demo.css"><script src="rules.js" defer></script><script src="form.js" defer></script><script src="demo.js" defer></script></head>
+<body>
+<div class="wrap"><main>
+<div class="ribbon"><span>Practice application</span><button id="reset" type="button">Start over ↻</button></div>
+<div class="identity"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#163c34"/><path d="M9 23q9 0 9-13m-5 19q14 0 15-19" fill="none" stroke="#d6f994" stroke-width="4"/></svg><strong class="company-name">Juniper Labs</strong></div>
+<h1>Software Engineer</h1><p class="place">Infrastructure &nbsp; · &nbsp; Remote &nbsp; · &nbsp; Full time</p>
+<div class="job-description">Build reliable Python APIs and improve our developer tools. You’ll own the release workflow and work with a small team on automated testing.</div>
+<div class="safe">Use <b>Fill this page</b> in the panel. This sample uses a fictional profile and has no submit button.</div>
+<form id="application-form"><h2>Contact information</h2>
+<div class="pair"><label>First name *<input required name="first_name"></label><label>Last name *<input required name="last_name"></label></div>
+<label>Email *<input name="email" required type="email"></label>
+<div class="pair"><label>Country *<select name="country" required><option value="">Select one</option><option>Canada</option><option>India</option><option>United States</option></select></label>
+<label>Phone number<input type="tel" name="phone"></label></div>
+<label>LinkedIn URL<input name="linkedin" type="url"></label>
+<label>Résumé *<input type="file" id="cv" required accept=".pdf"></label>
+<h2>Education</h2><div class="pair"><label>School<input id="school"></label><label>Graduation year<select id="grad"><option value="">Select</option><option>2025</option><option>2026</option></select></label></div>
+<h2>About you</h2>
+<label>Describe a project you are proud of *<textarea id="example" maxlength="650" rows="4" required></textarea></label>
+<label>Are you authorized to work in India? *<select id="auth" required><option value="">Select</option><option>Yes</option><option>No</option></select></label>
+<label class="check"><input type="checkbox" required> I certify that my information is accurate *</label></form>
+</main></div><iframe data-sa-ignore id="practice" title="Stable Autofill"></iframe></body></html>

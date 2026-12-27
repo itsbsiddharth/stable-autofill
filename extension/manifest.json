@@ -1,0 +1,16 @@
+{
+  "name":"Stable Autofill","manifest_version":3,"version":"1.22.1","minimum_chrome_version":"116",
+  "description":"Fill job applications on demand. Compare résumés, review answers and keep a private application log.",
+  "key":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6/pKf7ziKPsgrsWpUtnjq4iDgOqSP+MAXPXW6R6edLULKm7qT2YSlfvzL9yHzEt6Vnaw6nAfdTP9/bB1QbmQFbMzs678Y/KYk3WmRCl1m5yrQAS3x5CoYA/LLxzkb+Fui5GxujxZW68ol0TW9gkm6a+i3kCM7PsrfBXTR0RaZRnjkg+HJFq0fvpnTz3WLJFl8tX/EfUTlxjSGUS616/gpB/kc1rOQjca7FnbosL+mRCxv8lxmemaFGaieWumHszii27qF8uYn9eAQ6I8Xz96Gv4DGVABK9nLLdffL5FxxcfbYu4ho8A3J7n4qfkz8QSALfq8E975yNkY/bAt4yvbOwIDAQAB",
+  "icons":{"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"},
+  "optional_host_permissions":["https://*.myworkdayjobs.com/*","https://accounts.google.com/*"],
+  "permissions":["activeTab","scripting","storage","sidePanel","nativeMessaging"],
+  "web_accessible_resources":[{"resources":["float.html","icons/48.png"],"matches":["https://*/*"]}],
+  "background":{"service_worker":"worker.js"},
+  "action":{"default_title":"Stable Autofill · Fill this application"},
+  "side_panel":{"default_path":"panel.html"},
+  "options_page":"options.html",
+  "commands":{"_execute_action":{"suggested_key":{"default":"Alt+Shift+F"}}},
+  "content_security_policy":{"extension_pages":"script-src 'self'; object-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"}
+}
+

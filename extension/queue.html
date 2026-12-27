@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application queue · Stable Autofill</title>
+  <link rel="stylesheet" href="queue.css">
+  <script src="queue.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><img src="icons/32.png" alt="" width="28" height="28"> Stable Autofill</div>
+    <a href="options.html">Settings</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Application queue</h1>
+        <p>Keep a local record of roles, documents, and application progress.</p>
+      </div>
+      <button id="next" class="primary" type="button" disabled>Open next saved job <span aria-hidden="true">↗</span></button>
+    </section>
+    <dl class="stats" id="stats" aria-label="Queue counts"></dl>
+    <section class="workspace" aria-labelledby="jobs-heading">
+      <div class="toolbar">
+        <h2 id="jobs-heading">Jobs</h2>
+        <div class="tools">
+          <button id="export" type="button">Export CSV</button>
+          <button id="import" type="button">Import links</button>
+          <button id="add" class="primary" type="button">Add job</button>
+        </div>
+      </div>
+      <div class="filters">
+        <label>Search <input id="search" type="search" placeholder="Role, company, or URL"></label>
+        <label>Stage <select id="filter"><option value="">All stages</option></select></label>
+      </div>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="jobs" class="jobs"></div>
+    </section>
+    <p class="status" id="status" role="status"></p>
+  </main>
+  <dialog id="job-dialog">
+    <form id="job-form">
+      <div class="dialog-heading"><h2 id="job-heading">Add job</h2><button type="button" data-close aria-label="Close">×</button></div>
+      <label>Application URL <input name="url" type="url" placeholder="https://jobs.example.com/…" required></label>
+      <div class="columns">
+        <label>Role <input name="title" maxlength="200"></label>
+        <label>Company <input name="company" maxlength="200"></label>
+      </div>
+      <div class="columns">
+        <label>Stage <select name="stage"></select></label>
+        <label>Résumé label <input name="resume" maxlength="200"></label>
+      </div>
+      <p id="confirmation" hidden><label class="check"><input name="confirmed" type="checkbox"> I verified that the employer received this application.</label></p>
+      <label>Notes <textarea name="notes" rows="4" maxlength="5000"></textarea></label>
+      <p class="error" role="alert"></p>
+      <div class="form-actions"><button type="button" data-close>Cancel</button><button class="primary" type="submit">Save job</button></div>
+    </form>
+  </dialog>
+  <dialog id="import-dialog">
+    <form id="import-form">
+      <div class="dialog-heading"><h2>Import links</h2><button type="button" data-close aria-label="Close">×</button></div>
+      <label>Application URLs <textarea name="links" rows="8" required placeholder="Paste one HTTPS link per line"></textarea></label>
+      <p>Links are saved with a role and company you can update later.</p>
+      <p class="error" role="alert"></p>
+      <div class="form-actions"><button type="button" data-close>Cancel</button><button class="primary" type="submit">Import links</button></div>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog">
+    <form id="remove-form">
+      <h2>Remove this job?</h2>
+      <p id="remove-name"></p>
+      <p class="error" role="alert"></p>
+      <div class="form-actions"><button type="button" data-close autofocus>Cancel</button><button class="danger" type="submit">Remove job</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

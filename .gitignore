@@ -1,0 +1,21 @@
+native/*.generated.cmd
+native/com.stableautofill.writer.json
+__pycache__/
+node_modules/
+*.zip
+*.log
+*.pdf
+*.local.*
+dist/
+
+
+# Personal data and machine-specific settings
+.env
+.env.*
+profile.json
+career.md
+documents/
+*.tex
+*.pem
+*.key
+*.pyc

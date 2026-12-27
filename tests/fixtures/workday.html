@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Software Engineer I - Workday</title>
+<!-- Reconstructed from the data-automation-id selectors used by open-source Workday fillers (no recorded
+     Workday page is public). Widgets behave like Workday's: listbox buttons open a portal list, prompt
+     inputs search on Enter and turn a picked option into a chip, dates are Month/Year spinbuttons. -->
+<style>body{font:14px system-ui;max-width:700px;margin:20px auto}[data-automation-id^=formField-]{margin:14px 0}label,legend{display:block;font-weight:600;margin-bottom:4px}
+button[aria-haspopup]{min-width:200px;text-align:left;padding:6px}[data-automation-id=activeListContainer],[data-automation-widget=wd-popup]{position:fixed;top:40px;right:20px;background:#fff;border:1px solid #888;padding:6px}
+li,[data-automation-id=promptOption]{list-style:none;padding:4px;cursor:pointer}input[role=spinbutton]{width:60px}</style></head><body>
+<div data-automation-id="applyFlowPage">
+<div data-automation-id="progressBarActiveStep">My Information</div>
+<div data-automation-id="contactInformationPage">
+  <div data-automation-id="formField-legalNameSection_firstName"><label for="in1">Given Name(s)<abbr>*</abbr></label><input id="in1" type="text" data-automation-id="legalNameSection_firstName" aria-required="true"></div>
+  <div data-automation-id="formField-legalNameSection_lastName"><label for="in2">Family Name<abbr>*</abbr></label><input id="in2" type="text" data-automation-id="legalNameSection_lastName" aria-required="true"></div>
+  <div data-automation-id="formField-countryDropdown"><label id="lc">Country<abbr>*</abbr></label><button type="button" aria-haspopup="listbox" aria-labelledby="lc" data-automation-id="countryDropdown" data-list="India|United States|Canada">Select One</button></div>
+  <div data-automation-id="formField-addressSection_city"><label for="in4">City</label><input id="in4" type="text" data-automation-id="addressSection_city"></div>
+  <div data-automation-id="formField-phone-device-type"><label id="lpd">Phone Device Type<abbr>*</abbr></label><button type="button" aria-haspopup="listbox" aria-labelledby="lpd" data-automation-id="phone-device-type" data-list="Mobile|Landline">Select One</button></div>
+  <div data-automation-id="formField-phone-number"><label for="in5">Phone Number<abbr>*</abbr></label><input id="in5" type="text" data-automation-id="phone-number"></div>
+  <div data-automation-id="formField-email"><label for="in6">Email Address<abbr>*</abbr></label><input id="in6" type="text" data-automation-id="email"></div>
+  <div data-automation-id="formField-previousWorker"><fieldset><legend>Have you previously worked for us?</legend>
+    <div data-automation-id="previousWorker"><div><input type="radio" id="1" name="pw"><label for="1">Yes</label></div><div><input type="radio" id="2" name="pw"><label for="2">No</label></div></div></fieldset></div>
+</div>
+<div data-automation-id="myExperiencePage">
+  <div data-automation-id="educationSection"><div data-automation-id="education-1">
+    <div data-automation-id="formField-schoolItem"><label for="in7">School or University<abbr>*</abbr></label>
+      <div data-automation-id="multiSelectContainer" id="msc7" data-list="Indian Institute of Technology (Indian School of Mines), Dhanbad|Indian Institute of Technology Delhi|Indian Institute of Technology Bombay|Dhanbad Engineering College"><input id="in7" type="text" data-uxi-widget-type="selectinput"><ul data-automation-id="selectedItemList"></ul></div></div>
+    <div data-automation-id="formField-degree"><label id="ld">Degree<abbr>*</abbr></label><button type="button" aria-haspopup="listbox" aria-labelledby="ld" data-automation-id="degree" data-list="High School|Bachelor of Technology|Master of Science|PhD">Select One</button></div>
+    <div data-automation-id="formField-field-of-study"><label for="in8">Field of Study</label>
+      <div data-automation-id="multiSelectContainer" id="msc8" data-list="Electrical Engineering|Electronics and Communication|Computer Science|Mechanical Engineering"><input id="in8" type="text" data-uxi-widget-type="selectinput"><ul data-automation-id="selectedItemList"></ul></div></div>
+    <div data-automation-id="formField-firstYearAttended"><label>From</label><div data-automation-id="dateInputWrapper"><input type="text" role="spinbutton" aria-label="Year" data-automation-id="dateSectionYear-input"></div></div>
+    <div data-automation-id="formField-lastYearAttended"><label>To (Actual or Expected)</label><div data-automation-id="dateInputWrapper"><input type="text" role="spinbutton" aria-label="Year" data-automation-id="dateSectionYear-input"></div></div>
+  </div></div>
+  <div data-automation-id="formField-resume"><label>Resume/CV</label><div data-automation-id="file-upload-drop-zone"><input type="file" data-automation-id="file-upload-input-ref" style="display:none"></div></div>
+</div>
+<div data-automation-id="voluntaryDisclosuresPage">
+  <div data-automation-id="formField-gender"><label id="lg">Gender</label><button type="button" aria-haspopup="listbox" aria-labelledby="lg" data-automation-id="gender" data-list="Male|Female|I do not wish to answer">Select One</button></div>
+  <div data-automation-id="formField-veteranStatus"><label id="lv">Veteran Status</label><button type="button" aria-haspopup="listbox" aria-labelledby="lv" data-automation-id="veteranStatus" data-list="I am not a protected veteran|I identify as one or more of the classifications of protected veteran|I do not wish to answer">Select One</button></div>
+  <div data-automation-id="formField-agreementCheckbox"><input type="checkbox" id="agr" data-automation-id="agreementCheckbox"><label for="agr">I have read and consent to the terms and conditions</label></div>
+</div>
+<button data-automation-id="bottom-navigation-next-button">Save and Continue</button>
+</div>
+<script>
+// Listbox buttons: open a portal list; picking sets the button text.
+let portal = null;
+const close = () => { portal?.remove(); portal = null; };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[aria-haspopup=listbox]');
+  const opt = e.target.closest('[data-automation-id=promptOption]');
+  if (opt && portal) { portal._pick(opt.textContent.trim()); close(); return; }
+  if (b) { close(); portal = document.createElement('div'); portal.setAttribute('data-automation-id', 'activeListContainer');
+    portal.innerHTML = '<ul role="listbox">' + b.dataset.list.split('|').map((t) => `<li role="option" data-automation-id="promptOption"><div>${t}</div></li>`).join('') + '</ul>';
+    portal._pick = (t) => { b.textContent = t; }; document.body.appendChild(portal); return; }
+  if (!e.target.closest('[data-automation-widget],[data-automation-id=activeListContainer]')) close();
+});
+// Prompt inputs: Enter searches, matching options appear in a wd-popup; picking adds a chip and clears the input.
+document.addEventListener('keydown', (e) => {
+  const inp = e.target.closest?.('[data-automation-id=multiSelectContainer] input');
+  if (!inp || e.key !== 'Enter') return;
+  const box = inp.closest('[data-automation-id=multiSelectContainer]');
+  const q = inp.value.toLowerCase();
+  close(); portal = document.createElement('div'); portal.setAttribute('data-automation-widget', 'wd-popup');
+  const hits = box.dataset.list.split('|').filter((t) => t.toLowerCase().includes(q));
+  portal.innerHTML = `<div data-associated-widget="${box.id}">` + hits.map((t) => `<div data-automation-id="promptOption">${t}</div>`).join('') + '</div>';
+  portal._pick = (t) => { box.querySelector('ul').innerHTML = `<li data-automation-id="selectedItem">${t}</li>`; inp.value = ''; };
+  setTimeout(() => document.body.appendChild(portal), 300);
+}, true);
+</script>
+</body></html>

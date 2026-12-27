@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ashby secfix fixture</title>
+<style>._active_x{background:#222;color:#fff}</style></head><body>
+<form class="ashby-application-form-container" onsubmit="return false">
+<div class="ashby-application-form-field-entry"><label for="_systemfield_name">Name</label><div><input id="_systemfield_name" name="_systemfield_name" type="text" required placeholder="Type here..."></div></div>
+<div class="ashby-application-form-field-entry"><label for="_systemfield_email">Email</label><div><input id="_systemfield_email" name="_systemfield_email" type="email" required placeholder="hello@example.com..."></div></div>
+<div class="ashby-application-form-field-entry"><label for="_systemfield_resume">CV</label><div class="ashby-application-form-input-file"><input id="_systemfield_resume" name="_systemfield_resume" type="file" accept="application/pdf,.pdf" required style="position:absolute;width:1px;height:1px;clip:rect(0,0,0,0)"><button type="button">Upload File</button><p>or drag and drop here</p></div></div>
+<div class="ashby-application-form-field-entry"><label for="li">LinkedIn Profile</label><div><input id="li" name="li" type="text" required placeholder="Type here..."></div></div>
+<div class="ashby-application-form-field-entry"><label for="india">Are you currently based in India?</label>
+<div class="ashby-application-form-input-yesno" id="yesno"><button type="button" class="_option_1" aria-pressed="false" data-option="yes">Yes</button><button type="button" class="_option_1" aria-pressed="false" data-option="no">No</button><input type="checkbox" tabindex="-1" name="india" style="position:absolute;opacity:0;width:1px;height:1px"></div></div>
+<div><fieldset class="ashby-application-form-input-radio-group"><label for="deg" class="ashby-application-form-question-title">When did you complete, or when will you complete, your most recent university degree?</label>
+<div><span><input type="radio" id="deg-0" name="deg"></span><label for="deg-0">Before October 2024</label></div>
+<div><span><input type="radio" id="deg-1" name="deg"></span><label for="deg-1">Between October 2024 and today</label></div>
+<div><span><input type="radio" id="deg-2" name="deg"></span><label for="deg-2">In the next 3 months</label></div>
+<div><span><input type="radio" id="deg-3" name="deg"></span><label for="deg-3">More than 3 months from now</label></div></fieldset></div>
+<div class="ashby-application-form-field-entry"><label for="cgpa">What is your final bachelor CGPA? Please convert it to the 10-point scale (e.g. 9.2 / 10). If you haven't graduated yet, state your current CGPA.</label><input id="cgpa" name="cgpa" type="number" required placeholder="Type here..."></div>
+<div class="ashby-application-form-field-entry"><label for="months">How many months of experience do you have in a startup environment (full-time job or internships)?</label><input id="months" name="months" type="number" required placeholder="Type here..."></div>
+<div class="ashby-application-form-field-entry"><label for="startup">Please provide the role, company name and short description of impact in each startup experience.</label><textarea id="startup" name="startup" required rows="4" placeholder="Type here..."></textarea></div>
+<div class="ashby-application-form-field-entry"><label for="video">Please share a link to a short video (Loom, YouTube) introducing yourself and why you want this role.</label><input id="video" name="video" type="text" required placeholder="Type here..."></div>
+<button type="submit">Submit Application</button>
+</form>
+<script>
+document.querySelectorAll('#yesno button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#yesno button').forEach(function(x){x.classList.remove('_active_x');x.setAttribute('aria-pressed','false')});
+  b.classList.add('_active_x');b.setAttribute('aria-pressed','true');});});
+</script></body></html>

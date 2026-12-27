@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Stable Autofill</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="common.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><img src="icons/32.png" alt="" width="28" height="28"> Stable Autofill</a>
+    <nav aria-label="Workspace">
+      <a href="queue.html">Application queue ↗</a>
+      <a href="demo.html">Try autofill ↗</a>
+    </nav>
+    <div class="save-group">
+      <button id="save" type="button" class="primary" disabled>Save changes</button>
+      <p id="status" role="status">Loading settings…</p>
+    </div>
+  </header>
+  <main id="top">
+    <div class="intro">
+      <div>
+        <h1>Settings</h1>
+        <p>Check your information once. Open an application and press <b>Alt + Shift + F</b> or click the toolbar icon.</p><p id="readiness" class="hint"></p>
+      </div>
+    </div>
+    <div class="layout">
+      <nav class="contents" aria-label="Settings sections">
+        <a href="#profile">Profile</a>
+        <a href="#documents">Documents</a>
+        <a href="#examples">Approved evidence</a>
+        <a href="#behavior">Autofill and drafting</a>
+        <a href="#remembered">Remembered answers</a>
+      </nav>
+      <div class="cards">
+        <section class="card" id="profile" aria-labelledby="profile-title">
+          <h2 id="profile-title">Profile</h2>
+          <p class="hint">Leave any answer blank if you want to enter it yourself. Eligibility answers always require review.</p>
+          <div id="profile-fields"></div>
+          <div class="section-row">
+            <h3>Education</h3>
+            <button id="add-education" type="button">+ Add education</button>
+          </div>
+          <div id="education"></div>
+          <div class="section-row">
+            <h3>Work history</h3>
+            <button id="add-job" type="button">+ Add job</button>
+          </div>
+          <div id="jobs"></div>
+        </section>
+        <section class="card" id="documents" aria-labelledby="documents-title">
+          <h2 id="documents-title">Documents</h2>
+          <p class="hint">Upload the original PDFs you want to attach. Paste résumé text alongside each PDF for keyword matching.</p>
+          <div class="section-row">
+            <h3>Résumés</h3>
+            <div class="inline">
+              <label class="sr-only" for="resume-kind">Résumé category</label>
+              <select id="resume-kind">
+                <option value="software">Software</option>
+                <option value="ai">AI</option>
+                <option value="research">Research</option>
+                <option value="quant">Quant</option>
+                <option value="custom">Custom</option>
+              </select>
+              <button id="add-resume" type="button">+ Add résumé</button>
+            </div>
+          </div>
+          <div id="resumes"></div>
+          <h3>Cover letter</h3>
+          <div id="letter-file"></div>
+          <div id="letter-text"></div>
+        </section>
+        <section class="card" id="examples" aria-labelledby="examples-title">
+          <div class="section-row first">
+            <h2 id="examples-title">Approved evidence</h2>
+            <button id="add-story" type="button">+ Add example</button>
+          </div>
+          <p class="hint">Write one short first-person example per entry. Add topic or skill tags such as teamwork, debugging, or Python.</p>
+          <div id="stories"></div>
+        </section>
+        <section class="card" id="behavior" aria-labelledby="behavior-title">
+          <h2 id="behavior-title">Autofill and drafting</h2>
+          <div id="preferences"></div>
+          <div class="inset">
+            <button id="reload" type="button">Reload Stable Autofill</button>
+            <button id="wdLinks" type="button">Enable Workday application links</button>
+            <p id="wdLinksInfo">Optional. Opening a Workday application in the active tab starts filling it, including résumé upload and saving completed steps. Review and submit yourself. Browsing job descriptions stays manual.</p>
+            <button id="wdGoogle" type="button">Enable Google account selection</button>
+            <p>Optional. Chrome grants site access to accounts.google.com. During Workday sign-in, Stable selects your exact saved email in the same tab. Using social sign-in can accept employer terms. Passwords, security checks and new consent screens stay manual.</p>
+            <button id="native-status" type="button">Check Windows connection</button>
+            <p id="connection-result" class="hint" role="status"></p>
+            <p class="hint">For Codex, run <code>native/register.ps1</code> on Windows, then check the connection.</p>
+          </div>
+          <details class="disabled-details">
+            <summary>Choose fields to skip</summary>
+            <p class="hint">Checked fields stay for you to fill.</p>
+            <div id="disabled-fields" class="checks"></div>
+          </details>
+        </section>
+        <section class="card" id="remembered" aria-labelledby="remembered-title">
+          <h2 id="remembered-title">Remembered answers</h2>
+          <p class="hint">These exact answers can be reused when the site and question match.</p>
+          <div id="memories"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

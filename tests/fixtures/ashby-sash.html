@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Verification Engineer @ SASH</title>
+<style>body{font:15px system-ui;max-width:640px;margin:30px auto;color:#222}label{display:block;font-weight:600;margin:22px 0 6px}p.h{color:#666;font-size:13px;margin:2px 0 6px}input[type=text],input[type=email],textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;box-sizing:border-box}textarea{min-height:90px}</style></head>
+<body>
+<h1>Verification Engineer</h1>
+<div class="job-description">SASH is building technical verification for frontier AI: checks for how large models are trained and run.
+Location: San Francisco or remote. Compensation: $100K - $200K. Department: Verification.</div>
+<form>
+  <h2>General Candidate Information</h2>
+  <div><label for="name">Full Name*</label><input id="name" type="text" required></div>
+  <div><label for="email">Email*</label><input id="email" type="email" required></div>
+  <div><label for="resume">Resume*</label><input id="resume" type="file" accept=".pdf"></div>
+  <div><label for="li">LinkedIn profile, personal website, or other professional profile*</label><input id="li" type="text" required></div>
+  <div><label for="gh">Github (optional)</label><input id="gh" type="text"></div>
+  <div><label for="hear">How did you hear about this opportunity?*</label><input id="hear" type="text" required></div>
+  <h2>Location &amp; Availability</h2>
+  <div><label for="country">What country would you plan to work from?*</label><input id="country" type="text" required></div>
+  <div><label for="visa">Would you require visa sponsorship to work from your preferred location?*</label><textarea id="visa" required></textarea></div>
+  <div><label for="start">What would your ideal start date be?*</label><p class="h">It's fine if you're uncertain.</p><textarea id="start" required></textarea></div>
+  <h2>The role</h2>
+  <div><label for="proud">Describe the engineering projects you've worked on that you are most proud of*</label><p class="h">Please keep your response to around 150–250 words.</p><textarea id="proud" required></textarea></div>
+  <div><label for="verif">Tell us about your experience with AI verification or relevant adjacent technical areas such as confidential computing, ML systems/infrastructure, cybersecurity, hardware, or cryptography*</label><p class="h">Please keep your response to around 150–250 words.</p><textarea id="verif" required></textarea></div>
+  <div><label for="why">What interests you about working on AI verification at SASH?*</label><p class="h">Please keep your response to around 150–250 words.</p><textarea id="why" required></textarea></div>
+  <div><label for="else">Anything else you'd like us to know?</label><textarea id="else"></textarea></div>
+  <div id="policy"><h2>AI Usage Statement</h2>
+    <div class="q"><p>I confirm that my responses follow the AI usage guidelines. For the written questions in this application, please write your responses in your own words rather than using AI to generate them. Using AI tools for proofreading, grammar, or editing is fine.</p>
+    <span><input type="checkbox" id="ai_ok"> <label for="ai_ok" style="display:inline;font-weight:400">I do</label></span></div></div>
+  <button type="submit">Submit Application</button>
+</form>
+<script>if (location.hash === '#noban') document.getElementById('policy').remove();</script>
+</body></html>

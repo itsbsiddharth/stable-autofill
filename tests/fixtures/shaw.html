@@ -1,0 +1,127 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Application - The D. E. Shaw Group</title>
+<style>
+  body {font:15px/1.4 system-ui; margin:1rem auto;max-width:800px}
+  .form-field, .form-row, .form-inside {margin:.5rem 0}
+  input,textarea,select {padding:.4rem; margin:4px}
+  input[type=radio],input[type=checkbox],input[type=file] {opacity:0}
+  .Select-control {border:1px solid #888;padding:4px}
+  .Select-value-label {margin-right:4px}
+  .Select-input,.Select-value {display:inline-block}
+  .Select-menu-outer {border:1px solid #445;background:white}
+  .VirtualizedSelectOption {cursor:pointer;padding:.25rem}
+  .VirtualizedSelectFocusedOption {background:#bbcddd}
+</style>
+<header><div class="module ApplicationIntroduction"><h1>Online Application</h1>
+  <aside class="applied-jobs col-2" aria-labelledby="applied-jobs-compl-info">
+    <div id="applied-jobs-compl-info">You are applying for the following positions:</div>
+    <ul class="applied-jobs-wrapper"><li><a href="#">Quant Systems: Systems Developer (London), LON</a></li><li><a href="#">Find additional jobs</a></li></ul>
+  </aside>
+</div></header>
+<main id="main-container"><form novalidate></form></main>
+<script>
+// Local simulation. All entries and events are ephemeral, with no requests or real application.
+const form=document.querySelector('form');
+form.addEventListener('submit',e=>{e.preventDefault();form.dataset.submitted='yes'});
+const section=(id,title,body)=>'<section class="application-section" aria-labelledby="component-header-'+id+'"><h2 id="component-header-'+id+'">'+title+'</h2><div class="form-content">'+body+'</div></section>';
+const field=(name,id,text,type='text')=>'<div class="form-field col-2"><label for="'+id+'">'+text+'</label><input id="'+id+'" name="'+name+'" type="'+type+'" class="form-input-field"></div>';
+const options=es=>es.map((s,i)=>'<option value="'+(i||'')+'">'+s+'</option>').join('');
+function radios(name,title,values=['Yes','No']){
+  return '<fieldset class="MuiFormControl-root radio-btn-grp"><legend>'+title+'</legend><div class="MuiFormGroup-root radio-grp-form-grp" role="radiogroup" aria-label="'+title+'">'+values.map((v,i)=>
+    '<label class="MuiFormControlLabel-root"><span class="MuiButtonBase-root MuiRadio-root"><span class="MuiIconButton-label"><input type="radio" name="'+name+'" value="'+i+'"></span></span><span>'+v+'</span></label>').join('')+'</div></fieldset>';
+}
+const schools=['Indian Institute of Science & Management Ranchi - Jharkhand - India','Indian Institute of Technology Delhi - India','Indian Institute of Technology - Indian School of Mines Dhanbad - IIT(ISM) - Jharkhand - India'];
+const catalogs={university:schools,degree:['Bachelor of Arts','Bachelor of Science','Bachelor of Technology'],major:['Computer Science','Electrical Engineering','Electrical and Electronics Engineering'],honors:['Cum Laude','Magna Cum Laude'],award:['Merit scholarship','Other']};
+let counter=2;
+function combo(key,label,id='',row=0){
+  const ref='react-select-'+(++counter)+'--',labelID=(key==='major'?'field-of-study':key)+'-label-'+row;
+  return '<div class="form-field col-4 '+(key==='university'?'school-autocomplete ':'')+(key==='honors'||key==='award'?'':'required')+'"><label id="'+labelID+'" '+(id?'for="'+id+'"':'')+'>'+label+'</label>'+
+    '<div class="autocomplete color-scheme-blue"><div class="Select is-clearable is-searchable Select--single" data-kind="'+key+'"><div class="Select-control"><div class="Select-multi-value-wrapper" id="'+ref+'value"><div class="Select-input"><input role="combobox" type="text" '+(id?'id="'+id+'" ':'')+'aria-labelledby="'+labelID+'" aria-expanded="false" aria-owns="'+ref+'list" autocomplete="off"></div></div><span class="Select-clear-zone" title="Clear value">×</span></div></div></div></div>';
+}
+function education(i){
+  const gpa=(key,title)=>'<div class="form-inside">'+['Achieved','Total'].map(s=>'<div class="form-field"><input name="'+key+s+'" id="'+key+s+'-'+i+'" type="number" step="any" aria-label="GPA/Grade ('+title+') '+s+'"></div>').join(' out of ')+'</div>';
+  return '<div id="college-wrapper" class="last-school-element" role="group" aria-label="Educational Background Record '+(i+1)+'">'+
+    '<div class="form-row">'+combo('university','University','university-autocomplete-input-'+i,i)+'</div>'+
+    '<div class="form-row"><div class="form-field required"><label for="degree-select-box-'+i+'">Degree Status *</label><div class="select-box"><div class="select-box"><select name="degree-status" id="degree-select-box-'+i+'" class="form-input-field form-select-field">'+options(['Select','Graduated','Incomplete','Now Attending/Enrolled','On Hold'])+'</select></div></div></div></div>'+
+    '<section class="form-row"><div class="form-row">'+combo('degree','Degree','degree-autocomplete-field-'+i,i)+combo('major','Field of Study (Max 2)','',i)+'</div>'+
+    gpa('majorGpa','Major')+gpa('cumulativeGpa','Cumulative')+combo('honors','Honors: (Max 2)','',i)+'</section>'+(i?'<button id="remove-education-'+i+'" type="button" onclick="this.parentElement.remove()">Remove Education</button>':'')+'</div>';
+}
+const months='Month January February March April May June July August September October November December'.split(' ');
+function employer(i){
+  const date=kind=>'<div class="form-field col-2"><span id="employed'+kind+'-'+i+'">Employed '+kind+'</span><div class="parent-flex">'+['Month','Year'].map(part=>{
+    const name=kind.toLowerCase()+'Date'+part;
+    return '<div class="col-2"><div class="select-box"><span id="'+name+'-'+i+'">'+part+'</span><select class="form-input-field form-select-field" name="'+name+'" aria-labelledby="employed'+kind+'-'+i+' '+name+'-'+i+'">'+options(part==='Month'?months:['Year',2026,2025,2024,2023,2022])+'</select></div></div>';
+  }).join('')+'</div></div>';
+  return '<div role="group" aria-label="Employment History '+(i+1)+'"><div class="employment-history-wrapper"><div class="form-row parent-flex">'+field('employerName','employerName-'+i,'Employer Name')+field('jobTitle','jobTitle-'+i,'Job Title')+'</div><div class="form-row parent-flex">'+date('From')+date('To')+'</div></div>'+radios('employment-history-'+i,'Is this your current employer?')+'</div>';
+}
+form.innerHTML=
+  section('01','Personal Information',field('legalFirstName','legalFirstName','First Name *')+field('legalMiddleName','legalMiddleName','Middle Name/Initial')+field('legalLastName','legalLastName','Last Name *')+field('preferredFirstName','preferredFirstName','Preferred First Name')+field('email','email','Email *','email')+field('number','number','Primary Phone *','tel')+
+    radios('employment-availability-undefined','When are you available for employment?',['Immediately','Starting within 6 months'])+radios('prev-employed','Have you previously been employed by the D. E. Shaw group?'))+
+  section('02','Educational Background',radios('formal-education','Do you have any formal education experience?')+education(0)+'<button type="button" id="add-education-background-btn">Add Education</button>')+
+  section('03','Awards',combo('award','Name of award/accomplishment')+'<div class="form-field"><label for="otherAwards">Please list any other awards or significant accomplishments you feel are relevant</label><textarea name="awards" id="otherAwards"></textarea></div>')+
+  section('04','Employment History','<p>Please list your most recent employer first.</p><div class="other-elements">'+employer(0)+'<button type="button" id="add-another-employee-btn">Add Another Employer</button></div>')+
+  section('05','Non-Compete Agreement Information',radios('hasFinancialTies','Are you bound to any non-compete agreement?'))+
+  section('06','Compensation Expectations','<label>Currency:<select id="salaryCurrency" name="currency"><option>USD</option><option>GBP</option></select></label>'+field('minExpectedSalary','minExpectedSalary','Minimum base salary expected','number')+field('maxExpectedSalary','maxExpectedSalary','Maximum base salary expected','number'))+
+  section('07','Documents','<div class="file-picker-label-wrapper"><label class="file-wrapper" for="Resume">Upload Resume *<input id="Resume" name="Resume" type="file" accept=".pdf"></label></div>')+
+  section('08','Sponsorship',radios('sponsorship-required',"Will you require the firm's sponsorship to obtain, maintain, or extend your employment authorization in the location(s) for which you are applying?")+'<div class="form-field col-4"><label for="firm-sponsorship-req-explanation">Please explain</label><textarea name="explanation" id="firm-sponsorship-req-explanation"></textarea></div>')+
+  section('09','How did you learn about us?',radios('source','How did you learn about us?',['Business Contact','Website','Other']))+
+  section('10','Consent to Record',radios('consent-to-record','Do you consent to being recorded?',['Yes, I consent to being recorded','No, I’d prefer not to be recorded']))+
+  '<label><input name="Confirm" type="checkbox">Click the checkbox to indicate your acknowledgment and acceptance of the foregoing.</label><button type="submit">Finish</button>';
+document.querySelector('#number').placeholder='+1 000 000 000';
+if(location.hash==='#bundle'){
+  const names=['Software Developer, NYC','Quant Systems: Systems Developer (London), LON','Software Developer Intern (New York) – Summer 2027, NYC','Applied AI Engineer, NYC'];
+  document.querySelector('.applied-jobs-wrapper').innerHTML=names.map(x=>'<li><a href="#">'+x+'</a></li>').join('');
+  document.querySelector('#number').value='+912025550138+91';
+}
+const add=document.querySelector('#add-another-employee-btn');
+add.onclick=()=>add.insertAdjacentHTML('beforebegin',employer(document.querySelectorAll('.employment-history-wrapper').length));
+document.querySelector('#degree-select-box-0').addEventListener('change',function(){
+  if(this.selectedIndex!==1||document.querySelector('#studyDates'))return;
+  this.closest('.form-row').insertAdjacentHTML('afterend','<div id="studyDates">'+['startDateMonth','startDateYear','graduationDateMonth','graduationDateYear'].map(name=>
+    '<label>'+(name.endsWith('Month')?'Month':'Year')+'<select name="'+name+'">'+options(name.endsWith('Month')?['Select','May','June','October']:['Select','2022','2026','2027'])+'</select></label>').join('')+'</div>');
+});
+const edu=document.querySelector('#add-education-background-btn');
+edu.onclick=()=>{
+  edu.insertAdjacentHTML('beforebegin',education(document.querySelectorAll('[id=college-wrapper]').length));
+  for(const box of edu.previousElementSibling.querySelectorAll('.Select-input')){
+    box.insertAdjacentHTML('beforebegin','<div class="Select-value"><span class="Select-value-label"></span></div>');
+  }
+};
+function bind(box){
+  const input=box.querySelector('input'),wrapper=box.querySelector('.Select-multi-value-wrapper');
+  let timer;
+  const close=()=>{
+    clearTimeout(timer);box.querySelector('.Select-menu-outer')?.remove();
+    input.value='';input.setAttribute('aria-expanded','false');box.classList.remove('is-open');
+  };
+  const commit=text=>{
+    close();box.querySelector('.Select-value')?.remove();box.classList.toggle('has-value',!!text);
+    if(!text)return;
+    const node=document.createElement('div');node.className='Select-value';
+    const label=document.createElement('span');label.className='Select-value-label';label.id=wrapper.id+'-item';label.textContent=text;
+    node.append(label);wrapper.prepend(node);
+  };
+  const render=()=>{
+    box.querySelector('.Select-menu-outer')?.remove();
+    input.setAttribute('aria-expanded','true');box.classList.add('is-open');
+    const outer=document.createElement('div');outer.className='Select-menu-outer';
+    outer.innerHTML='<div class="Select-menu" role="listbox" id="'+input.getAttribute('aria-owns')+'"><div><div class="ReactVirtualized__Grid ReactVirtualized__List VirtualSelectGrid" role="grid"><div class="ReactVirtualized__Grid__innerScrollContainer" role="rowgroup"></div></div></div></div>';
+    // Render only the two options nearest the top, as in a virtualized list.
+    const matches=catalogs[box.dataset.kind].filter(s=>s.toLowerCase().includes(input.value.trim().toLowerCase())).slice(0,2);
+    for(const text of matches){
+      const choice=document.createElement('div');choice.className='VirtualizedSelectOption';choice.textContent=text;
+      choice.onmousedown=event=>{event.preventDefault();commit(text)};
+      choice.onclick=()=>commit(text);outer.querySelector('[role=rowgroup]').append(choice);
+    }
+    box.append(outer);
+  };
+  input.oninput=()=>{clearTimeout(timer);timer=setTimeout(render,40)};
+  input.onfocus=render;input.onmousedown=render;input.onblur=close;
+  input.onkeydown=event=>{if(event.key==='Escape')close()};
+  box.querySelector('.Select-clear-zone').onmousedown=event=>{event.preventDefault();commit('')};
+  box.querySelector('.Select-clear-zone').onclick=()=>commit('');
+  if(location.hash==='#wrong'&&box.dataset.kind==='university')commit(schools[0]);
+}
+document.querySelectorAll('.Select').forEach(bind);
+</script>

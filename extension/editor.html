@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tailoring workspace · Stable Autofill</title>
+  <link rel="stylesheet" href="editor.css">
+  <script src="rules.js" defer></script>
+  <script src="studio.js" defer></script>
+  <script src="writing.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="options.html" aria-label="Stable Autofill settings"><img src="icons/32.png" alt="" width="28" height="28"> Stable Autofill</a>
+    <nav class="modes" aria-label="Workspace mode">
+      <a id="resume-mode" href="editor.html?mode=resume">Résumé</a>
+      <a id="letter-mode" href="editor.html?mode=letter">Letter</a>
+    </nav>
+  </header>
+  <main>
+    <section class="heading" aria-labelledby="workspace-title">
+      <div>
+        <h1 id="workspace-title">Tailoring workspace</h1>
+        <p id="job-context" class="secondary">Loading local workspace…</p>
+      </div>
+      <div class="actions">
+        <button id="print" disabled>Print to PDF</button>
+        <button id="save" class="primary" disabled>Save version</button>
+      </div>
+    </section>
+    <p id="notice" class="notice" hidden></p>
+
+    <div class="layout">
+      <section class="card edit-card" aria-labelledby="document-title">
+        <div class="card-head">
+          <div>
+            <h2 id="document-title">Draft</h2>
+            <p id="document-hint" class="secondary"></p>
+          </div>
+          <div class="segmented" id="views" hidden aria-label="Document view">
+            <button id="edit-view" type="button" aria-pressed="true">Draft</button>
+            <button id="original-view" type="button" aria-pressed="false">Original PDF</button>
+          </div>
+        </div>
+        <div id="draft-view">
+          <div class="toolbar" id="resume-tools">
+            <span class="secondary" id="move-hint">Select a bullet or place the cursor on its line.</span>
+            <div>
+              <button id="move-up" aria-describedby="move-hint" title="Move line up">↑ <span>Up</span></button>
+              <button id="move-down" aria-describedby="move-hint" title="Move line down">↓ <span>Down</span></button>
+            </div>
+          </div>
+          <div class="toolbar" id="letter-tools" hidden>
+            <button id="starter" type="button">Use approved starting draft</button>
+            <span id="starter-note" class="secondary"></span>
+          </div>
+          <textarea id="draft" aria-labelledby="document-title" aria-describedby="document-hint" spellcheck="true" disabled></textarea>
+          <div class="draft-status">
+            <span id="status" role="status"></span>
+            <span id="count" class="secondary"></span>
+          </div>
+        </div>
+        <div id="original" hidden>
+          <a id="open-original" target="_blank" rel="noopener">Open original in a tab ↗</a>
+          <iframe title="Original résumé PDF" id="source-frame"></iframe>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Tailoring tools">
+        <section id="assist" class="card side-card" hidden>
+          <h2>Writing assistant</h2>
+          <p id="assist-help" class="secondary"></p>
+          <select id="task" aria-label="Editing task">
+            <option value="line">Rewrite selection</option><option value="whole">Tailor a copy</option><option value="review">Give feedback</option>
+          </select>
+          <input id="direction" aria-label="Optional direction" placeholder="Optional direction" maxlength="350">
+          <button id="suggest" type="button">Suggest changes</button>
+          <p id="assist-status" class="secondary" role="status"></p>
+          <div id="proposal" hidden>
+            <textarea id="replacement" rows="8" aria-label="Suggestion"></textarea>
+            <button id="insert" type="button">Use this edit</button>
+            <button id="dismiss" type="button">Discard</button>
+          </div>
+        </section>
+        <section class="card side-card" aria-labelledby="keywords-title">
+          <h2 id="keywords-title">Job keywords</h2>
+          <p id="keyword-note" class="secondary"></p>
+          <div id="keyword-groups" hidden>
+            <h3>In the draft</h3>
+            <ul id="matched" class="chips"></ul>
+            <h3>Review against your experience</h3>
+            <ul id="missing" class="chips"></ul>
+          </div>
+        </section>
+        <section class="card side-card" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">Approved evidence</h2>
+          <p id="evidence-note" class="secondary"></p>
+          <ul id="evidence" class="evidence-list"></ul>
+        </section>
+        <section class="card side-card" aria-labelledby="versions-title">
+          <h2 id="versions-title">Saved versions</h2>
+          <p id="versions-note" class="secondary"></p>
+          <ul id="versions" class="version-list"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <article id="print-document" aria-hidden="true"></article>
+</body>
+</html>
