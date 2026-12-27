@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stable Autofill — Fill job applications in Chrome</title>
+<meta name="description" content="Save your work history, education and contact details in Chrome. Fill familiar fields with one shortcut and review each application yourself.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top"><img src="mark.svg" width="35" height="35" alt="">Stable Autofill</a>
+<nav><a href="#features">How it works</a><a href="#faq">FAQ</a><a href="https://github.com/itsbsiddharth/stable-autofill">GitHub ↗</a></nav>
+<a class="button small" href="#install">Get Stable ↓</a>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="eyebrow"><i></i> Free Chrome extension</div>
+<h1>Stop retyping<br><em>your résumé.</em></h1>
+<p>Save your details once. Fill job applications with one shortcut, then review every answer before you submit.</p>
+<div class="actions"><a class="button" href="#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9M8.5 14 4 6m11.5 8L11 22"/></svg>Install for Chrome</a><a href="#demo" id="try">Try the demo ↘</a></div>
+<small>No account required · Works without AI</small>
+</div>
+<div class="stage" id="demo" role="region" aria-label="Interactive demo with fictional details">
+<div class="tag"><i></i> Interactive demo</div>
+<div class="window">
+<div class="bar"><b></b><b></b><b></b><span>careers.example / apply</span></div>
+<div class="paper">
+<div class="job"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#eaebff"/><path d="M20 6v28M6 20h28M10 10l20 20m0-20L10 30" stroke="#6358dc" stroke-width="5"/></svg><div><strong>Product Designer</strong><small>Orbit Studio · Remote</small></div></div>
+<div class="fields">
+<label>First name<input autocomplete="off" placeholder="First name" data-fill="Maya"></label>
+<label>Last name<input autocomplete="off" placeholder="Last name" data-fill="Chen"></label>
+<label>Email address<input autocomplete="off" placeholder="you@example.com" data-fill="maya.chen@example.com"></label>
+<label>Current company<input autocomplete="off" placeholder="Company name" data-fill="Paper Kite Studio"></label>
+</div>
+<div class="result"><span role="status">0 of 4 fields filled</span><button id="reset">↺ Reset</button></div>
+</div>
+</div>
+<button id="fill"><img src="mark.svg" alt="" width="29" height="29"><span>Autofill</span><kbd>Alt</kbd><kbd>Shift</kbd><kbd>F</kbd></button>
+<svg class="arrow" viewBox="0 0 85 70" aria-hidden="true"><path d="M5 5Q9 59 78 45M61 34l18 11-16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
+</div>
+</section>
+<div class="platforms"><span>On application forms from</span><strong>workday</strong><strong>Greenhouse</strong><strong>lever</strong><strong>Ashby</strong></div>
+<section id="features">
+<div class="eyebrow">How it works</div>
+<h2>One profile, many applications.</h2>
+<div class="steps">
+<article><b>01</b><h3>Save the essentials</h3><p>Add your contact details, schools, past roles and résumé PDFs in Stable’s settings.</p></article>
+<article><b>02</b><h3>Fill familiar fields</h3><p>Press Alt + Shift + F on an application. Match an unfamiliar field once and Stable remembers your choice.</p></article>
+<article><b>03</b><h3>Review the details</h3><p>Compare résumés against the job description, check flagged questions and edit your answers before submitting.</p></article>
+</div>
+</section>
+<section id="install">
+<div><div class="eyebrow">Manual install · Chrome 116+</div><h2>Get Stable Autofill</h2>
+<a class="button" href="https://github.com/itsbsiddharth/stable-autofill/archive/refs/heads/main.zip">Download ZIP ↓</a></div>
+<ol><li>Extract the ZIP on your computer. Keep the folder where you want it to stay.</li><li>Open <code>chrome://extensions</code> in Chrome and turn on <strong>Developer mode</strong>.</li><li>Click <strong>Load unpacked</strong> and select the <code>extension</code> folder inside the extracted project.</li><li>Open Stable’s settings and add your details.</li></ol>
+</section>
+<section id="faq">
+<h2>Questions</h2>
+<div>
+<details><summary>Where does my information go?</summary><p>Chrome stores your profile and PDFs locally. Anyone with access to your browser profile may be able to read them. Once filled, answers are visible to the application site, which may save them immediately.</p></details>
+<details><summary>Do I need an AI account?</summary><p>No. Autofill works on its own. If you enable the optional Windows writer, questions, job details and examples may go to the model. Full context can include contact details and résumé text.</p></details>
+<details><summary>Will it fill every application?</summary><p>Employers customize their forms, so coverage varies. Check each page for missing or incorrect answers, especially before enabling automatic steps.</p></details>
+<details><summary>Can I try it without installing?</summary><p>Yes. The <a href="#demo">interactive demo</a> simulates a fill with a fictional profile. You can edit the fields and reset them. The demo sends nothing.</p></details>
+</div>
+</section>
+</main>
+<footer><a class="brand" href="#top"><img src="mark.svg" width="35" height="35" alt="">Stable Autofill</a><a href="https://github.com/itsbsiddharth/stable-autofill/blob/main/docs/guide.md">User guide ↗</a><a href="https://github.com/itsbsiddharth/stable-autofill">GitHub ↗</a></footer>
+</body>
+</html>
