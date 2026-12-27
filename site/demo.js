@@ -42,7 +42,12 @@ document.querySelector('#reset').addEventListener('click', () => {
   })
   update()
 })
-document.querySelector('#try').addEventListener('click', () => fill.focus({preventScroll:true}))
+document.querySelector('#try').addEventListener('click', event => {
+  event.preventDefault()
+  document.querySelector('#demo').scrollIntoView({block:'center'})
+  fill.focus({preventScroll:true})
+  autofill()
+})
 document.addEventListener('keydown', event => {
   if (event.altKey && event.shiftKey && event.code === 'KeyF' && !event.ctrlKey && !event.metaKey) {
     event.preventDefault()

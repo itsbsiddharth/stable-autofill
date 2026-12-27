@@ -19,7 +19,7 @@ h1,h2,h3,p{margin:0}
 h1{font-size:min(6.88vw,91px);line-height:1;letter-spacing:-.078em;margin:30px 0 24px}
 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.066em;color:var(--green);font-size:1.07em}
 p,li{color:#53615b;line-height:1.6}
-.intro p{font-size:clamp(17px,1.5vw,20px);max-width:448px}
+.intro p{font-size:clamp(17px,1.5vw,20px);max-width:448px;text-wrap:pretty}
 .actions{gap:26px;margin:32px 0 17px;font-weight:bold;font-size:15px}
 small{display:block;color:#626f69;font-size:13px}
 .stage{position:relative;background:radial-gradient(#98c8a68a .9px,transparent 1px) 0 0/15px 15px,linear-gradient(135deg,#e4f6de,#c9ecd9);border-radius:26px;padding:62px 10% 85px;scroll-margin:30px}
@@ -36,12 +36,16 @@ label{font-size:12px;font-weight:bold}
 label:nth-child(n+3){grid-column:1/-1}
 input{display:block;width:100%;font:14px Arial;padding:11px;border:1px solid #d9dfdb;border-radius:7px;margin-top:7px;transition:.2s;color:inherit}
 input.filled{background:#effbef;border-color:#76bc95}
-.result{justify-content:space-between;font-size:13px;color:var(--green)}
+.result{justify-content:space-between;font-size:13px;color:var(--green);gap:6px}
+#reset{padding:14px 8px;margin:-14px -8px;white-space:nowrap}
+#try{padding-block:13px}
+:focus-visible{outline:3px solid #6552cf!important;outline-offset:3px}
 button{cursor:pointer;font:inherit;border:0;background:none;color:inherit;padding:0}
 #fill{position:absolute;bottom:47px;right:7%;padding:15px 20px;gap:5px;box-shadow:0 9px 20px #0c493738,inset 0 0 0 1px #ffffff45;outline:4px solid #ffffff95}
 #fill span{margin-right:15px}
 kbd{font:12px monospace;border:1px solid #ffffff55;padding:4px 6px;border-radius:5px;background:#ffffff13}
-.arrow{position:absolute;width:14%;bottom:22px;left:13%;color:var(--green)}
+.arrow{position:absolute;width:14%;bottom:22px;right:calc(7% + 280px);color:var(--green)}
+#fill:has(kbd[hidden]) + .arrow{right:calc(7% + 155px)}
 .platforms{justify-content:space-evenly;padding:36px 0;border-block:1px solid var(--line);color:#52645b;font-size:14px}
 .platforms strong{font-size:24px;letter-spacing:-1px}
 .platforms strong:nth-of-type(2){font-weight:400}
@@ -64,7 +68,7 @@ li+li{margin-top:16px}
 summary{padding:22px 0;font-weight:bold;cursor:pointer}
 details p{padding-bottom:22px}
 details a{text-decoration:underline}
-@media(max-width:1050px){.stage{padding-inline:6%}.arrow{left:6%;width:12%}.actions{gap:16px}.button{padding-inline:15px}}
+@media(max-width:1050px){.stage{padding-inline:6%}.arrow{width:12%}.actions{gap:16px}.button{padding-inline:15px}}
 @media(max-width:850px){
 nav{display:none}
 .hero,.steps,#install,#faq{grid-template-columns:1fr;gap:34px}
