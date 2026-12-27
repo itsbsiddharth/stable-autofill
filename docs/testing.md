@@ -1,3 +1,15 @@
+# Mock application regression (Linux)
+
+From the repo root with Node 22+ and Chromium system libraries installed:
+
+```sh
+npm ci && npx playwright-core install chromium --no-shell && npm run test:mock
+```
+
+The install steps download dependencies. The test itself uses a disposable Chromium profile and an unpacked extension copy with access only to the intercepted practice.invalid fixture. It simulates toolbar dispatch via session storage and runs the real panel handlers, not the physical toolbar button.
+
+The first fill checks inputs, native dropdowns, a conditional field and a fake PDF. A second fill must handle a new field without overwriting edits or attaching twice. Undo must clear unchanged text and selects while keeping edits. The test fails on submit attempts or unexpected network requests. No credentials, AI, live sites or upload service are needed.
+
 # Version 1.12.0
 
 - Run node tests/journey.mjs for posting, navigation, sign-in, error handling, reload continuation, review, inline notices and direct-link opt-in. Set SAF_TEST_AI_FILL=1 to include the real native writer on a fictional Workday application.
