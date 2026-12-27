@@ -2,6 +2,8 @@
 
 I built this because I kept typing the same education and work history into job applications. Stable saves those details in Chrome and fills the fields it recognizes when you press **Alt + Shift + F**.
 
+[Try the interactive form](https://stable-autofill.vercel.app/)
+
 ## Try it
 
 Open [Try Stable Autofill.html](Try%20Stable%20Autofill.html) from a downloaded copy of this repo. It runs offline with a fictional applicant, so you can try the form without installing anything.
